@@ -1,4 +1,3 @@
-import type { Database } from '@cloudflare/d1'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { z } from 'zod'
@@ -12,7 +11,7 @@ import Html from './Html'
 import Welcome from './Welcome'
 
 interface Env {
-  DB: Database
+  DB: D1Database
 }
 
 const app = new Hono<{ Bindings: Env }>()
@@ -20,7 +19,7 @@ app.use(
   '/{add|remove}',
   cors({
     origin: '*',
-  })
+  }),
 )
 
 app.get('/', async (c) => {
@@ -33,14 +32,14 @@ app.get('/:user{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{
   const { mode, title } = c.req.query()
 
   const { results } = await c.env.DB.prepare(
-    `SELECT id, user, title, url FROM atdym WHERE user = ? ORDER BY id DESC LIMIT 100 ;`
+    `SELECT id, user, title, url FROM atdym WHERE user = ? ORDER BY id DESC LIMIT 100 ;`,
   )
     .bind(user)
     .all()
   const content = ReactDOMServer.renderToString(
     <Html>
       <App list={results} mode={mode} title={title} />
-    </Html>
+    </Html>,
   )
 
   return c.html('<!DOCTYPE html>' + content)
@@ -52,20 +51,20 @@ app.post(
   async (c) => {
     const { user, title, url } = await c.req.valid('json')
     await c.env.DB.prepare(`INSERT INTO atdym(user, title, url) VALUES(?, ?, ?);`)
-      .bind(user, encode(title?.slice(0, 128), {mode: 'nonAsciiPrintableOnly'}), url.slice(0, 512))
+      .bind(user, encode(title?.slice(0, 128), { mode: 'nonAsciiPrintableOnly' }), url.slice(0, 512))
       .run()
     const count = (await c.env.DB.prepare(`SELECT COUNT(*) AS count FROM atdym WHERE user = ?;`)
       .bind(user)
       .first('count')) as Number
     if (count > 1000) {
       await c.env.DB.prepare(
-        `DELETE FROM atdym WHERE id IN (SELECT id FROM atdym WHERE user = ? ORDER BY id DESC LIMIT -1 OFFSET 1000);`
+        `DELETE FROM atdym WHERE id IN (SELECT id FROM atdym WHERE user = ? ORDER BY id DESC LIMIT -1 OFFSET 1000);`,
       )
         .bind(user)
         .run()
     }
     return c.body('Added')
-  }
+  },
 )
 
 app.post('/remove', zValidator('json', z.object({ user: z.uuidv4(), id: z.coerce.number() })), async (c) => {
