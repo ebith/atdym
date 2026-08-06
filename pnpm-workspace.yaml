@@ -1,4 +1,6 @@
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - workerd
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+overrides:
+  undici: ">=7.29.0"

@@ -8,30 +8,30 @@
     "build": "esbuild --bundle src/client.tsx --outfile=public/client.js --minify --target=ios15 && postcss ./src/input.css -o ./public/style.css",
     "deploy": "pnpm build && NO_D1_WARNING=true wrangler deploy",
     "dev": "pnpm dev-css & pnpm dev-js",
-    "dev-js": "esbuild --bundle src/client.tsx --outfile=public/client.js && NO_D1_WARNING=true wrangler dev src/server.tsx --local",
+    "dev-js": "esbuild --bundle src/client.tsx --outfile=public/client.js && wrangler dev src/server.tsx --local",
     "dev-css": "tailwindcss -i src/input.css -o public/style.css --watch",
     "bookmarklet": "esbuild --bundle bookmarklet.js --banner:js=javascript: --charset=utf8 --format=iife --minify"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.7.5",
-    "hono": "^4.12.27",
+    "@hono/zod-validator": "^0.7.6",
+    "hono": "^4.13.0",
     "html-entities": "^2.6.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "uuid": "^14.0.0",
-    "zod": "^4.1.13"
+    "uuid": "^14.0.1",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
-    "@types/react": "^18.0.25",
-    "@types/react-dom": "^18.0.9",
-    "autoprefixer": "^10.4.13",
-    "cssnano": "^7.1.2",
-    "daisyui": "^2.41.0",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "autoprefixer": "^10.5.4",
+    "cssnano": "^7.1.9",
+    "daisyui": "^2.52.0",
     "esbuild": "^0.28.1",
-    "postcss-cli": "^10.0.0",
-    "postcss-nested": "^6.0.0",
-    "tailwindcss": "^3.2.4",
-    "wrangler": "^4.107.0"
+    "postcss-cli": "^10.1.0",
+    "postcss-nested": "^6.2.0",
+    "tailwindcss": "^3.4.19",
+    "wrangler": "^4.119.0"
   }
 }
