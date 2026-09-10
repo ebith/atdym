@@ -14,3 +14,7 @@ enabled = true
 
 [assets]
 directory = "./public"
+
+[build]
+command = "pnpm run build"
+watch_dir = "src"
