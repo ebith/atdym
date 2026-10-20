@@ -55,7 +55,7 @@ app.post(
       .run()
     const count = (await c.env.DB.prepare(`SELECT COUNT(*) AS count FROM atdym WHERE user = ?;`)
       .bind(user)
-      .first('count')) as Number
+      .first('count')) as number
     if (count > 1000) {
       await c.env.DB.prepare(
         `DELETE FROM atdym WHERE id IN (SELECT id FROM atdym WHERE user = ? ORDER BY id DESC LIMIT -1 OFFSET 1000);`,

@@ -1,6 +1,10 @@
 import React from 'react'
 
-const Html = (props) => {
+type HtmlProps = {
+  children: React.ReactElement<{ title?: string }>
+}
+
+const Html = (props: HtmlProps) => {
   return (
     <html>
       <head>

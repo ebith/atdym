@@ -1,7 +1,7 @@
 import React from 'react'
 
 const temportaryStyleFix = { gridAutoFlow: 'column', margin: '0 1rem' }
-const Footer = (props) => {
+const Footer = (props: { mode?: string; title?: string }) => {
   return (
     <>
       <div className="divider my-10"></div>
@@ -12,12 +12,12 @@ const Footer = (props) => {
             className="link link-hover"
             ref={(node) => {
               const user = document.location.href.match(
-                /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/
+                /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/,
               )
               node &&
                 node.setAttribute(
                   'href',
-                  `javascript:(()=>{(async()=>{let e=new SpeechSynthesisUtterance;e.lang="ja-JP",(await fetch("https://atdym.feelmy.net/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"${user[0]}",url:document.location.href,title:document.title||document.location.href})})).status===200?(e.text="後で読むに追加しました",window.speechSynthesis.speak(e)):(e.text="後で読むに追加できませんでした",window.speechSynthesis.speak(e))})();})();`
+                  `javascript:(()=>{(async()=>{let e=new SpeechSynthesisUtterance;e.lang="ja-JP",(await fetch("https://atdym.feelmy.net/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"${user[0]}",url:document.location.href,title:document.title||document.location.href})})).status===200?(e.text="後で読むに追加しました",window.speechSynthesis.speak(e)):(e.text="後で読むに追加できませんでした",window.speechSynthesis.speak(e))})();})();`,
                 )
             }}
           >

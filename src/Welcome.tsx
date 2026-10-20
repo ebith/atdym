@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Welcome = (props) => {
+const Welcome = (props: { id: string }) => {
   return (
     <html>
       <head>

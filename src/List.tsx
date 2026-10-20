@@ -1,12 +1,24 @@
 import React, { useState } from 'react'
 import { decode } from 'html-entities'
 
-const List = (props) => {
+interface ListItem {
+  id: number
+  url: string
+  title: string
+  user: string
+}
+
+interface ListProps {
+  list: ListItem[]
+  mode?: string
+}
+
+const List = (props: ListProps) => {
   const [list, setList] = useState(props.list)
 
-  const handleClick = async (id, user) => {
+  const handleClick = async (id: ListItem['id'], user: ListItem['user']): Promise<void> => {
     if (props.mode === 'share') return
-    const response = await fetch('/remove', {
+    await fetch('/remove', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: id.toString(), user: user }),
@@ -14,7 +26,7 @@ const List = (props) => {
     setList(
       list.filter((v) => {
         return v.id !== id
-      })
+      }),
     )
   }
 
