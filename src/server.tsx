@@ -47,7 +47,7 @@ app.get('/:user{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{
 
 app.post(
   '/add',
-  zValidator('json', z.object({ user: z.uuidv4(), url: z.url(), title: z.string().optional() })),
+  zValidator('json', z.object({ user: z.uuidv4(), url: z.httpUrl(), title: z.string().optional() })),
   async (c) => {
     const { user, title, url } = await c.req.valid('json')
     await c.env.DB.prepare(`INSERT INTO atdym(user, title, url) VALUES(?, ?, ?);`)
