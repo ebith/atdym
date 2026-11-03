@@ -2,8 +2,3 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-overrides:
-  # Why: CVE-2026-96889 in miniflare > sharp (awaiting miniflare release with sharp >= 0.35.5)
-  sharp: ">=0.35.5"
-  # Why: GHSA-rj75-hqrm-r3gf in tailwindcss > postcss-selector-parser (awaiting tailwindcss 3.x patch)
-  postcss-selector-parser: ">=7.1.6"

@@ -11,6 +11,7 @@ import Html from './Html'
 import Welcome from './Welcome'
 
 interface Env {
+  // @ts-expect-error
   DB: D1Database
 }
 
