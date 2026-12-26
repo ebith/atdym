@@ -6,19 +6,23 @@
 ```javascript
 ;(async () => {
   const title = document.getSelection().toString() || document.title || document.location.href
-  const response = await fetch('https://atdym.feelmy.net/add', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      user: 'ユーザID',
-      url: document.location.href,
-      title,
-    }),
-  })
-  if (response.status === 200) {
-    fillcmdline_nofocus(`Added: ${title}`)
-  } else {
-    fillcmdline_nofocus('Request failed')
+  try {
+    const response = await fetch('https://atdym.feelmy.net/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user: 'ユーザID',
+        url: document.location.href,
+        title,
+      }),
+    })
+    if (response.status === 200) {
+      fillcmdline_nofocus(`Added: ${title}`)
+    } else {
+      fillcmdline_nofocus('Request failed')
+    }
+  } catch (error) {
+    fillcmdline_nofocus(`Request failed: ${error}`)
   }
 })()
 ```
