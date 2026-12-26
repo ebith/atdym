@@ -31,12 +31,8 @@
 ### Local development
 ```sh
 pnpm install
-pnpm wrangler d1 execute atdym --local --file ./data/createTable.sql
-pnpm wrangler d1 execute atdym --local --file ./data/createIndex.sql
-pnpm wrangler d1 execute atdym --local --file ./data/insertData.sql
 pnpm dev
 ```
-open http://localhost:8787/00000000-0000-4000-8000-000000000000
 
 ### Deploy
 
