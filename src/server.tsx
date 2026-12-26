@@ -14,6 +14,8 @@ interface Env {
   RATE_LIMITER: RateLimit
 }
 
+const userId = z.uuidv4().transform((value) => value.toLowerCase())
+
 const app = new Hono<{ Bindings: Env }>()
 const corsForApi = cors({ origin: '*' })
 app.use('/add', corsForApi)
@@ -37,8 +39,13 @@ app.get('/', async (c) => {
   return c.html('<!DOCTYPE html>' + content)
 })
 
-app.get('/:user{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}}', async (c) => {
+app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}}', async (c) => {
   const { user } = c.req.param()
+  const normalizedUser = user.toLowerCase()
+  if (user !== normalizedUser) {
+    const { search } = new URL(c.req.url)
+    return c.redirect(`/${normalizedUser}${search}`, 301)
+  }
   const { mode, title } = c.req.query()
 
   const { results } = await c.env.DB.prepare(
@@ -57,7 +64,7 @@ app.get('/:user{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{
 
 app.post(
   '/add',
-  zValidator('json', z.object({ user: z.uuidv4(), url: z.httpUrl(), title: z.string().optional() })),
+  zValidator('json', z.object({ user: userId, url: z.httpUrl(), title: z.string().optional() })),
   async (c) => {
     const { user, title, url } = await c.req.valid('json')
     await c.env.DB.prepare(`INSERT INTO atdym(user, title, url) VALUES(?, ?, ?);`)
@@ -77,7 +84,7 @@ app.post(
   },
 )
 
-app.post('/remove', zValidator('json', z.object({ user: z.uuidv4(), id: z.coerce.number() })), async (c) => {
+app.post('/remove', zValidator('json', z.object({ user: userId, id: z.coerce.number() })), async (c) => {
   const { id, user } = await c.req.valid('json')
   await c.env.DB.prepare(`DELETE FROM atdym WHERE id = ? and user =?;`).bind(id, user).run()
   return c.body('Removed')
