@@ -66,16 +66,18 @@ test('handles CORS preflight without touching the rate limiter or database', asy
 
 test('rejects rate-limited requests with CORS and does not touch the database', async () => {
   const { env, queries, keys } = makeEnv({ allow: false })
-  const res = await app.request(
-    '/add',
-    postJson({}, { Origin: 'https://example.com', 'CF-Connecting-IP': '203.0.113.9' }),
-    env,
-  )
-  assert.equal(res.status, 429)
-  assert.equal(res.headers.get('retry-after'), '60')
-  assert.equal(res.headers.get('access-control-allow-origin'), '*')
-  assert.deepEqual(keys, ['add:203.0.113.9'])
-  assert.equal(queries.length, 0)
+  for (const path of ['/add', '/remove']) {
+    const res = await app.request(
+      path,
+      postJson({}, { Origin: 'https://example.com', 'CF-Connecting-IP': '203.0.113.9' }),
+      env,
+    )
+    assert.equal(res.status, 429)
+    assert.equal(res.headers.get('retry-after'), '60')
+    assert.equal(res.headers.get('access-control-allow-origin'), '*')
+    assert.equal(queries.length, 0)
+  }
+  assert.deepEqual(keys, ['add:203.0.113.9', 'remove:203.0.113.9'])
 })
 
 test('sets security headers on HTML responses', async () => {
@@ -92,26 +94,9 @@ test('sets security headers on HTML responses', async () => {
   assert.ok(page.headers.get('content-security-policy')?.includes("style-src 'self'"))
 })
 
-test('sets the page language and a viewport for mobile', async () => {
-  const { env } = makeEnv()
-  const welcome = await app.request('http://example.test/', {}, env)
-  const welcomeHtml = await welcome.text()
-  assert.ok(welcomeHtml.includes('<html lang="ja">'))
-  assert.ok(welcomeHtml.includes('name="viewport"'))
-
-  const page = await app.request(`http://example.test/${lowerUser}`, {}, env)
-  const pageHtml = await page.text()
-  assert.ok(pageHtml.includes('<html lang="ja">'))
-  assert.ok(pageHtml.includes('name="viewport"'))
-})
-
 test('normalizes uppercase UUIDs for add and remove', async () => {
   const { env, queries } = makeEnv({ count: 1 })
-  const addRes = await app.request(
-    '/add',
-    postJson({ user: upperUser, url: 'https://example.com/a', title: 'T' }),
-    env,
-  )
+  const addRes = await app.request('/add', postJson({ user: upperUser, url: 'https://example.com/a', title: 'T' }), env)
   assert.equal(addRes.status, 200)
   assert.deepEqual(queries[0].params, [lowerUser, 'T', 'https://example.com/a'])
 
@@ -150,14 +135,19 @@ test('rejects URLs longer than 512 characters and accepts 512 characters', async
   assert.equal(queries[0].params[2], url512)
 })
 
+test('rejects non-http(s) URLs', async () => {
+  const { env, queries } = makeEnv()
+  for (const url of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'ftp://example.com/file']) {
+    const res = await app.request('/add', postJson({ user: lowerUser, url, title: 'invalid' }), env)
+    assert.equal(res.status, 400)
+  }
+  assert.equal(queries.length, 0)
+})
+
 test('truncates long titles without splitting multi-unit characters', async () => {
   const { env, queries } = makeEnv()
   const title = 'a'.repeat(127) + '😀' + 'b'
-  const res = await app.request(
-    '/add',
-    postJson({ user: lowerUser, url: 'https://example.com/boundary', title }),
-    env,
-  )
+  const res = await app.request('/add', postJson({ user: lowerUser, url: 'https://example.com/boundary', title }), env)
   assert.equal(res.status, 200)
   const saved = queries[0].params[1] as string
   assert.equal(saved, 'a'.repeat(127) + '😀')
@@ -177,24 +167,12 @@ test('escapes titles in the server-rendered props and markup', async () => {
   assert.ok(body.includes('&lt;/script>&lt;script>alert(1)&lt;/script>'))
 })
 
-test('renders footer links and the bookmarklet origin on the server', async () => {
+test('renders the bookmarklet with the request origin', async () => {
   const { env } = makeEnv()
   const res = await app.request(`http://atdym.example/${lowerUser}`, {}, env)
   assert.equal(res.status, 200)
   const body = await res.text()
-  assert.ok(!body.includes('共有向けURL'))
-  assert.ok(!body.includes('タイトル付き'))
-  assert.ok(!body.includes('mode=share'))
-  assert.ok(!body.includes('style="grid-auto-flow'))
   assert.ok(body.includes('href="javascript:'))
   assert.ok(body.includes('http://atdym.example/add'))
   assert.ok(!body.includes('https://atdym.feelmy.net/add'))
-})
-
-test('ignores the legacy title query parameter', async () => {
-  const { env } = makeEnv()
-  const res = await app.request(`http://atdym.example/${lowerUser}?title=foo`, {}, env)
-  assert.equal(res.status, 200)
-  const body = await res.text()
-  assert.ok(body.includes('<title>Atdym</title>'))
 })

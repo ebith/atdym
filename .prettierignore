@@ -1,0 +1,7 @@
+.dev
+.wrangler
+node_modules
+pnpm-lock.yaml
+public/client.js
+public/style.css
+test-build

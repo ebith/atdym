@@ -8,7 +8,7 @@ const demoUser = '00000000-0000-4000-8000-000000000000'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const wranglerBin = path.join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js')
 
-export const parseOption = (args, name) => {
+const parseOption = (args, name) => {
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]
     if (arg === name) return args[index + 1]
@@ -19,7 +19,7 @@ export const parseOption = (args, name) => {
 
 const hostForUrl = (host) => (host.includes(':') ? `[${host}]` : host)
 
-export const viewUrls = (ip, port, user, interfaces = networkInterfaces()) => {
+const viewUrls = (ip, port, user, interfaces = networkInterfaces()) => {
   const hosts = []
   const addHost = (host) => {
     if (host && !hosts.includes(host)) hosts.push(host)
@@ -65,11 +65,11 @@ const main = () => {
   try {
     const seedFile = path.join(tempDir, 'seed.sql')
     writeFileSync(seedFile, seedSql)
-    seedResult = spawnSync(
-      process.execPath,
-      [wranglerBin, 'd1', 'execute', 'atdym', '--local', '--file', seedFile],
-      { cwd: root, stdio: ['inherit', 'pipe', 'inherit'], encoding: 'utf8' },
-    )
+    seedResult = spawnSync(process.execPath, [wranglerBin, 'd1', 'execute', 'atdym', '--local', '--file', seedFile], {
+      cwd: root,
+      stdio: ['inherit', 'pipe', 'inherit'],
+      encoding: 'utf8',
+    })
   } finally {
     rmSync(tempDir, { recursive: true, force: true })
   }
@@ -89,6 +89,4 @@ const main = () => {
   process.exit(result.status ?? 1)
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main()
-}
+main()

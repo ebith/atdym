@@ -3,6 +3,7 @@
 ## 使い方
 
 ### [tridactyl](https://github.com/tridactyl/tridactyl)
+
 ```javascript
 ;(async () => {
   const title = document.getSelection().toString() || document.title || document.location.href
@@ -27,8 +28,10 @@
 })()
 ```
 
-## メモ 
+## メモ
+
 ### Local development
+
 ```sh
 pnpm install
 pnpm dev
