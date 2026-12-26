@@ -39,7 +39,7 @@ const List = (props: ListProps) => {
               onClick={async () => {
                 await handleClick(v.id, v.user)
               }}
-              className="link link-primary hover:bg-stone-50 py-2 link-hover"
+              className="link text-base-content hover:bg-stone-50 py-2 link-hover"
             >
               {v.title || v.url}
             </a>
