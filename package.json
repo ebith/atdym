@@ -12,8 +12,8 @@
     "test": "esbuild --bundle test/server.test.ts --outfile=test-build/server.test.mjs --platform=node --format=esm --jsx=automatic --jsx-import-source=preact && node --test test-build/server.test.mjs"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.7.6",
-    "hono": "^4.13.27",
+    "@hono/zod-validator": "^0.9.2",
+    "hono": "^5.0.6",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
     "zod": "^4.6.7"
