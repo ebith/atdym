@@ -8,8 +8,7 @@
   "scripts": {
     "build": "esbuild --bundle src/client.tsx --outfile=public/client.js --minify --target=safari16.4,chrome111,firefox128 && tailwindcss -i ./src/input.css -o ./public/style.css --minify",
     "deploy": "pnpm build && NO_D1_WARNING=true wrangler deploy",
-    "dev": "wrangler dev",
-    "bookmarklet": "esbuild --bundle bookmarklet.js --banner:js=javascript: --charset=utf8 --format=iife --minify"
+    "dev": "wrangler dev"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.7.6",

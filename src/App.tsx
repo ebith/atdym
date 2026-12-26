@@ -7,7 +7,13 @@ const App = (props: AppProps) => {
   return (
     <>
       <List list={props.list} mode={props.mode} />
-      <Footer mode={props.mode} title={props.title} user={props.user} search={props.search} />
+      <Footer
+        mode={props.mode}
+        title={props.title}
+        user={props.user}
+        search={props.search}
+        origin={props.origin}
+      />
     </>
   )
 }
