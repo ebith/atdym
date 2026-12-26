@@ -102,10 +102,14 @@ app.post(
   },
 )
 
-app.post('/remove', zValidator('json', z.object({ user: userId, id: z.coerce.number() })), async (c) => {
-  const { id, user } = await c.req.valid('json')
-  await c.env.DB.prepare(`DELETE FROM atdym WHERE id = ? and user =?;`).bind(id, user).run()
-  return c.body('Removed')
-})
+app.post(
+  '/remove',
+  zValidator('json', z.object({ user: userId, id: z.coerce.number().int().positive() })),
+  async (c) => {
+    const { id, user } = await c.req.valid('json')
+    await c.env.DB.prepare(`DELETE FROM atdym WHERE id = ? and user =?;`).bind(id, user).run()
+    return c.body('Removed')
+  },
+)
 
 export default app

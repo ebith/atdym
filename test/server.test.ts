@@ -121,6 +121,15 @@ test('normalizes uppercase UUIDs for add and remove', async () => {
   assert.deepEqual(queries[0].params, [7, lowerUser])
 })
 
+test('rejects non-integer or non-positive ids', async () => {
+  const { env, queries } = makeEnv()
+  for (const id of [1.5, '', 0, -1]) {
+    const res = await app.request('/remove', postJson({ user: lowerUser, id }), env)
+    assert.equal(res.status, 400)
+  }
+  assert.equal(queries.length, 0)
+})
+
 test('redirects uppercase UUID page URLs to lowercase while keeping the query', async () => {
   const { env, queries } = makeEnv()
   const res = await app.request(`http://example.test/${upperUser}?foo=bar&extra=baz`, {}, env)
