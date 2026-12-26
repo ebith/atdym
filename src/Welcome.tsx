@@ -1,8 +1,9 @@
 const Welcome = (props: { id: string }) => {
   return (
-    <html>
+    <html lang="ja">
       <head>
         <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Atdym</title>
         <base target="_blank" />
         <link href="/style.css" rel="stylesheet" />
@@ -11,7 +12,7 @@ const Welcome = (props: { id: string }) => {
       </head>
       <body>
         <div className="container mx-auto py-10">
-          <div className="card w-1/2">
+          <div className="card w-11/12 md:w-1/2">
             <div className="card-body items-center text-center">
               <h1 className="card-title">Atdymへようこそ</h1>
               <p>簡素で早い“後で読む”を提供します。</p>

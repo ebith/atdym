@@ -92,6 +92,19 @@ test('sets security headers on HTML responses', async () => {
   assert.ok(page.headers.get('content-security-policy')?.includes("style-src 'self'"))
 })
 
+test('sets the page language and a viewport for mobile', async () => {
+  const { env } = makeEnv()
+  const welcome = await app.request('http://example.test/', {}, env)
+  const welcomeHtml = await welcome.text()
+  assert.ok(welcomeHtml.includes('<html lang="ja">'))
+  assert.ok(welcomeHtml.includes('name="viewport"'))
+
+  const page = await app.request(`http://example.test/${lowerUser}`, {}, env)
+  const pageHtml = await page.text()
+  assert.ok(pageHtml.includes('<html lang="ja">'))
+  assert.ok(pageHtml.includes('name="viewport"'))
+})
+
 test('normalizes uppercase UUIDs for add and remove', async () => {
   const { env, queries } = makeEnv({ count: 1 })
   const addRes = await app.request(

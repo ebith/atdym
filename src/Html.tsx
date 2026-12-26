@@ -9,7 +9,7 @@ type HtmlProps = {
 
 const Html = (props: HtmlProps) => {
   return (
-    <html>
+    <html lang="ja">
       <head>
         <meta charSet="utf-8" />
         <meta name="robots" content="noindex, nofollow, noarchive" />
