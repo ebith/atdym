@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { decode } from 'html-entities'
 
 interface ListItem {
   id: number
@@ -42,7 +41,7 @@ const List = (props: ListProps) => {
               }}
               className="link link-primary hover:bg-stone-50 py-2 link-hover"
             >
-              {decode(v.title) || v.url}
+              {v.title || v.url}
             </a>
           </li>
         )

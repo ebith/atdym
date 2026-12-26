@@ -1,5 +1,8 @@
 import React from 'react'
 
+// Escape < so titles containing </script> cannot terminate the data block.
+const serializeProps = (value: unknown) => (JSON.stringify(value) ?? 'null').replace(/</g, '\\u003c')
+
 type HtmlProps = {
   children: React.ReactElement<{ title?: string }>
 }
@@ -24,7 +27,11 @@ const Html = (props: HtmlProps) => {
         <div className="container mx-auto py-10">
           <div id="app">{props.children}</div>
         </div>
-        <template id="props" dangerouslySetInnerHTML={{ __html: JSON.stringify(props.children.props) }}></template>
+        <script
+          id="props"
+          type="application/json"
+          dangerouslySetInnerHTML={{ __html: serializeProps(props.children.props) }}
+        />
         <script src="/client.js"></script>
       </body>
     </html>
