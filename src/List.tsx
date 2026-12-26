@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 
-interface ListItem {
+export interface ListItem {
   id: number
   url: string
   title: string

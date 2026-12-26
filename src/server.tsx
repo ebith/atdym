@@ -5,12 +5,11 @@ import { zValidator } from '@hono/zod-validator'
 import { renderToString } from 'preact-render-to-string'
 import App from './App'
 import Html from './Html'
+import type { ListItem } from './List'
 import Welcome from './Welcome'
 
 interface Env {
-  // @ts-expect-error
   DB: D1Database
-  // @ts-expect-error
   RATE_LIMITER: RateLimit
 }
 
@@ -53,7 +52,7 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     `SELECT id, user, title, url FROM atdym WHERE user = ? ORDER BY id DESC LIMIT 100 ;`,
   )
     .bind(user)
-    .all()
+    .all<ListItem>()
   const content = renderToString(
     <Html>
       <App list={results} mode={mode} title={title} user={user} search={requestUrl.search} origin={requestUrl.origin} />

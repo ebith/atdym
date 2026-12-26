@@ -8,7 +8,9 @@
   "scripts": {
     "build": "esbuild --bundle src/client.tsx --outfile=public/client.js --minify --target=safari16.4,chrome111,firefox128 && tailwindcss -i ./src/input.css -o ./public/style.css --minify",
     "deploy": "pnpm build && NO_D1_WARNING=true wrangler deploy",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild --bundle test/server.test.ts --outfile=test-build/server.test.mjs --platform=node --format=esm --jsx=automatic --jsx-import-source=preact && node --test test-build/server.test.mjs"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.7.6",
@@ -23,6 +25,7 @@
     "daisyui": "^5.8.3",
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
     "wrangler": "^4.177.0"
   }
 }
