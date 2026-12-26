@@ -4,7 +4,7 @@ import type { VNode } from 'preact'
 const serializeProps = (value: unknown) => (JSON.stringify(value) ?? 'null').replace(/</g, '\\u003c')
 
 type HtmlProps = {
-  children: VNode<{ title?: string }>
+  children: VNode
 }
 
 const Html = (props: HtmlProps) => {
@@ -17,7 +17,7 @@ const Html = (props: HtmlProps) => {
         <meta name="description" content="Web app for read it later" />
         <link rel="alternate" href="https://github.com/ebith/atdym" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{`Atdym${props.children.props.title ? ': ' + props.children.props.title : ''}`}</title>
+        <title>Atdym</title>
         <base target="_blank" />
         <link href="/style.css" rel="stylesheet" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

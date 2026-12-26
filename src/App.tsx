@@ -7,12 +7,7 @@ const App = (props: AppProps) => {
   return (
     <>
       <List list={props.list} />
-      <Footer
-        title={props.title}
-        user={props.user}
-        search={props.search}
-        origin={props.origin}
-      />
+      <Footer user={props.user} origin={props.origin} />
     </>
   )
 }

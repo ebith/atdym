@@ -96,9 +96,9 @@ test('normalizes uppercase UUIDs for add and remove', async () => {
 
 test('redirects uppercase UUID page URLs to lowercase while keeping the query', async () => {
   const { env, queries } = makeEnv()
-  const res = await app.request(`http://example.test/${upperUser}?title=foo&extra=bar`, {}, env)
+  const res = await app.request(`http://example.test/${upperUser}?foo=bar&extra=baz`, {}, env)
   assert.equal(res.status, 301)
-  assert.equal(res.headers.get('location'), `/${lowerUser}?title=foo&extra=bar`)
+  assert.equal(res.headers.get('location'), `/${lowerUser}?foo=bar&extra=baz`)
   assert.equal(queries.length, 0)
 })
 
@@ -143,13 +143,21 @@ test('escapes titles in the server-rendered props and markup', async () => {
 
 test('renders footer links and the bookmarklet origin on the server', async () => {
   const { env } = makeEnv()
-  const res = await app.request(`http://atdym.example/${lowerUser}?title=foo`, {}, env)
+  const res = await app.request(`http://atdym.example/${lowerUser}`, {}, env)
   assert.equal(res.status, 200)
   const body = await res.text()
-  assert.ok(body.includes(`href="/${lowerUser}?title=foo"`))
   assert.ok(!body.includes('共有向けURL'))
+  assert.ok(!body.includes('タイトル付き'))
   assert.ok(!body.includes('mode=share'))
   assert.ok(body.includes('href="javascript:'))
   assert.ok(body.includes('http://atdym.example/add'))
   assert.ok(!body.includes('https://atdym.feelmy.net/add'))
+})
+
+test('ignores the legacy title query parameter', async () => {
+  const { env } = makeEnv()
+  const res = await app.request(`http://atdym.example/${lowerUser}?title=foo`, {}, env)
+  assert.equal(res.status, 200)
+  const body = await res.text()
+  assert.ok(body.includes('<title>Atdym</title>'))
 })
