@@ -64,11 +64,11 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
 
 app.post(
   '/add',
-  zValidator('json', z.object({ user: userId, url: z.httpUrl(), title: z.string().optional() })),
+  zValidator('json', z.object({ user: userId, url: z.httpUrl().max(512), title: z.string().optional() })),
   async (c) => {
     const { user, title, url } = await c.req.valid('json')
     await c.env.DB.prepare(`INSERT INTO atdym(user, title, url) VALUES(?, ?, ?);`)
-      .bind(user, title ? title.slice(0, 128) : '', url.slice(0, 512))
+      .bind(user, title ? Array.from(title).slice(0, 128).join('') : '', url)
       .run()
     const count = (await c.env.DB.prepare(`SELECT COUNT(*) AS count FROM atdym WHERE user = ?;`)
       .bind(user)
