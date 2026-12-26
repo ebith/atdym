@@ -17,16 +17,18 @@ const List = (props: ListProps) => {
 
   const handleClick = async (id: ListItem['id'], user: ListItem['user']): Promise<void> => {
     if (props.mode === 'share') return
-    await fetch('/remove', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: id.toString(), user: user }),
-    })
-    setList(
-      list.filter((v) => {
-        return v.id !== id
-      }),
-    )
+    try {
+      const response = await fetch('/remove', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id.toString(), user: user }),
+      })
+      if (!response.ok) return
+    } catch (error) {
+      console.error(error)
+      return
+    }
+    setList((prev) => prev.filter((v) => v.id !== id))
   }
 
   return (
