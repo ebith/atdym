@@ -1,10 +1,6 @@
 # Atdym
 
 ## 使い方
-### [Feedeen](https://www.feedeen.com/)
-- 詳細設定 > 外部サービス > Webhook
-- 送信先URL: https://atdym.feelmy.net/add
-- 送信内容: { "title": "${title}", "url": "${url}", "user": "ユーザID" }
 
 ### [tridactyl](https://github.com/tridactyl/tridactyl)
 ```javascript
