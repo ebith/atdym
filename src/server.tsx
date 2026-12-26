@@ -47,6 +47,7 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     return c.redirect(`/${normalizedUser}${search}`, 301)
   }
   const { mode, title } = c.req.query()
+  const { search } = new URL(c.req.url)
 
   const { results } = await c.env.DB.prepare(
     `SELECT id, user, title, url FROM atdym WHERE user = ? ORDER BY id DESC LIMIT 100 ;`,
@@ -55,7 +56,7 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     .all()
   const content = renderToString(
     <Html>
-      <App list={results} mode={mode} title={title} />
+      <App list={results} mode={mode} title={title} user={user} search={search} />
     </Html>,
   )
 
