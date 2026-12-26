@@ -5,6 +5,41 @@
   themes: bumblebee --default;
 }
 
+/* Keep daisyUI 2's bumblebee colors so the v5 upgrade does not change the UI. */
+@plugin "daisyui/theme" {
+  name: "bumblebee";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(92.34% 0 0);
+  --color-base-300: oklch(85.31% 0 0);
+  --color-base-content: oklch(32.11% 0 0);
+  --color-primary: oklch(76.46% 0.1443 81.869);
+  --color-primary-content: oklch(22.27% 0.04619 281.987);
+  --color-secondary: oklch(88.22% 0.17134 96.608);
+  --color-secondary-content: oklch(22.27% 0.04619 281.987);
+  --color-accent: oklch(22.27% 0.04619 281.987);
+  --color-accent-content: oklch(80.33% 0.07428 284.605);
+  --color-neutral: oklch(22.27% 0.04619 281.987);
+  --color-neutral-content: oklch(80.33% 0.07428 284.605);
+  --color-info: oklch(75.84% 0.13726 231.601);
+  --color-info-content: oklch(27.11% 0.05568 232.536);
+  --color-success: oklch(77.33% 0.15233 163.3);
+  --color-success-content: oklch(28.39% 0.06198 162.298);
+  --color-warning: oklch(83.34% 0.16411 83.867);
+  --color-warning-content: oklch(28.86% 0.0591 85.579);
+  --color-error: oklch(71.23% 0.16558 22.178);
+  --color-error-content: oklch(25.08% 0.10292 29.234);
+  --radius-selector: 1.9rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 /* touch device hover fix */
 @media screen and (max-width: 1024px) {
   a:hover {
