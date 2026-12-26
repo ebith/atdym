@@ -11,7 +11,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        user: 'ユーザID',
+        user: 'ユーザーID',
         url: document.location.href,
         title,
       }),
@@ -39,16 +39,14 @@ pnpm dev
 open http://localhost:8787/00000000-0000-4000-8000-000000000000
 
 ### Deploy
-初回はD1データベースの作成とスキーマ投入を行う。
 
 ```sh
 pnpm wrangler d1 create atdym
 pnpm wrangler d1 execute atdym --remote --file ./data/createTable.sql
 pnpm wrangler d1 execute atdym --remote --file ./data/createIndex.sql
+pnpm build
+pnpm wrangler deploy
 ```
 
-以降はGitHubにプッシュすると、ビルドとデプロイが自動で走る。
-
-- RSS出力モードがあっても良いかもしれない
 - iOSはユーザの操作無しに読み上げが機能しないのでBookmarkletが動作したかわからない
   - ショートカット.appでHTTP POSTする手が使える
