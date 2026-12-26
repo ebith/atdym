@@ -16,12 +16,9 @@ interface Env {
 }
 
 const app = new Hono<{ Bindings: Env }>()
-app.use(
-  '/{add|remove}',
-  cors({
-    origin: '*',
-  }),
-)
+const corsForApi = cors({ origin: '*' })
+app.use('/add', corsForApi)
+app.use('/remove', corsForApi)
 
 app.get('/', async (c) => {
   const content = ReactDOMServer.renderToString(<Welcome id={uuidv4()} />)

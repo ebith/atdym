@@ -17,7 +17,7 @@ const Footer = (props: { mode?: string; title?: string }) => {
               node &&
                 node.setAttribute(
                   'href',
-                  `javascript:(()=>{(async()=>{let e=new SpeechSynthesisUtterance;e.lang="ja-JP",(await fetch("https://atdym.feelmy.net/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"${user[0]}",url:document.location.href,title:document.title||document.location.href})})).status===200?(e.text="後で読むに追加しました",window.speechSynthesis.speak(e)):(e.text="後で読むに追加できませんでした",window.speechSynthesis.speak(e))})();})();`,
+                  `javascript:(()=>{const utterance=new SpeechSynthesisUtterance();utterance.lang="ja-JP";(async()=>{try{const response=await fetch("https://atdym.feelmy.net/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"${user[0]}",url:document.location.href,title:document.title||document.location.href})});utterance.text=response.status===200?"後で読むに追加しました":"後で読むに追加できませんでした"}catch(error){console.error(error);utterance.text="後で読むに追加できませんでした"}window.speechSynthesis.speak(utterance)})()})();`,
                 )
             }}
           >
