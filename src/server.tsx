@@ -45,7 +45,7 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     const { search } = new URL(c.req.url)
     return c.redirect(`/${normalizedUser}${search}`, 301)
   }
-  const { mode, title } = c.req.query()
+  const { title } = c.req.query()
   const requestUrl = new URL(c.req.url)
 
   const { results } = await c.env.DB.prepare(
@@ -55,7 +55,7 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     .all<ListItem>()
   const content = renderToString(
     <Html>
-      <App list={results} mode={mode} title={title} user={user} search={requestUrl.search} origin={requestUrl.origin} />
+      <App list={results} title={title} user={user} search={requestUrl.search} origin={requestUrl.origin} />
     </Html>,
   )
 

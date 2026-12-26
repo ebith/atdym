@@ -1,5 +1,5 @@
 const temportaryStyleFix = { gridAutoFlow: 'column', margin: '0 1rem' }
-export type FooterProps = { mode?: string; title?: string; user: string; search: string; origin: string }
+export type FooterProps = { title?: string; user: string; search: string; origin: string }
 
 const bookmarkletHref = (origin: string, user: string) =>
   `javascript:(()=>{const utterance=new SpeechSynthesisUtterance();utterance.lang="ja-JP";(async()=>{try{const response=await fetch("${origin}/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"${user}",url:document.location.href,title:document.title||document.location.href})});utterance.text=response.status===200?"後で読むに追加しました":"後で読むに追加できませんでした"}catch(error){console.error(error);utterance.text="後で読むに追加できませんでした"}window.speechSynthesis.speak(utterance)})()})();`
@@ -10,10 +10,6 @@ const pageHref = (user: string, params: URLSearchParams) => {
 }
 
 const Footer = (props: FooterProps) => {
-  const shareParams = new URLSearchParams(props.search)
-  if (props.mode !== 'share') {
-    shareParams.append('mode', 'share')
-  }
   const titledParams = new URLSearchParams(props.search)
   if (!props.title) {
     titledParams.append('title', '後で読む')
@@ -30,12 +26,6 @@ const Footer = (props: FooterProps) => {
             href={bookmarkletHref(props.origin, props.user)}
           >
             Bookmarklet
-          </a>
-          <a
-            className="link link-hover"
-            href={pageHref(props.user, shareParams)}
-          >
-            共有向けURL
           </a>
           <a
             className="link link-hover"

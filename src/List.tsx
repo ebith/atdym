@@ -9,14 +9,12 @@ export interface ListItem {
 
 export interface ListProps {
   list: ListItem[]
-  mode?: string
 }
 
 const List = (props: ListProps) => {
   const [list, setList] = useState(props.list)
 
   const handleClick = async (id: ListItem['id'], user: ListItem['user']): Promise<void> => {
-    if (props.mode === 'share') return
     try {
       const response = await fetch('/remove', {
         method: 'POST',

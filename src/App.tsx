@@ -6,9 +6,8 @@ type AppProps = ListProps & FooterProps
 const App = (props: AppProps) => {
   return (
     <>
-      <List list={props.list} mode={props.mode} />
+      <List list={props.list} />
       <Footer
-        mode={props.mode}
         title={props.title}
         user={props.user}
         search={props.search}
