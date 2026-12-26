@@ -1,6 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "../src";
+
+@plugin "daisyui" {
+  themes: bumblebee --default;
+}
 
 /* touch device hover fix */
 @media screen and (max-width: 1024px) {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'preact/hooks'
 
 interface ListItem {
   id: number
@@ -7,7 +7,7 @@ interface ListItem {
   user: string
 }
 
-interface ListProps {
+export interface ListProps {
   list: ListItem[]
   mode?: string
 }

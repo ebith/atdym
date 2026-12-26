@@ -1,10 +1,10 @@
-import React from 'react'
+import type { VNode } from 'preact'
 
 // Escape < so titles containing </script> cannot terminate the data block.
 const serializeProps = (value: unknown) => (JSON.stringify(value) ?? 'null').replace(/</g, '\\u003c')
 
 type HtmlProps = {
-  children: React.ReactElement<{ title?: string }>
+  children: VNode<{ title?: string }>
 }
 
 const Html = (props: HtmlProps) => {

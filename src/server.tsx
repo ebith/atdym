@@ -2,10 +2,8 @@ import { Hono, type MiddlewareHandler } from 'hono'
 import { cors } from 'hono/cors'
 import { z } from 'zod'
 import { zValidator } from '@hono/zod-validator'
-import React from 'react'
-import ReactDOMServer from 'react-dom/server'
-import { v4 as uuidv4 } from 'uuid'
 import { decode } from 'html-entities'
+import { renderToString } from 'preact-render-to-string'
 import App from './App'
 import Html from './Html'
 import Welcome from './Welcome'
@@ -36,7 +34,7 @@ app.use('/add', rateLimit('add'))
 app.use('/remove', rateLimit('remove'))
 
 app.get('/', async (c) => {
-  const content = ReactDOMServer.renderToString(<Welcome id={uuidv4()} />)
+  const content = renderToString(<Welcome id={crypto.randomUUID()} />)
   return c.html('<!DOCTYPE html>' + content)
 })
 
@@ -49,7 +47,7 @@ app.get('/:user{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{
   )
     .bind(user)
     .all()
-  const content = ReactDOMServer.renderToString(
+  const content = renderToString(
     <Html>
       <App list={results} mode={mode} title={title} />
     </Html>,

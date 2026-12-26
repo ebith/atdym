@@ -1,8 +1,9 @@
-import React from 'react'
-import Footer from './Footer'
-import List from './List'
+import Footer, { type FooterProps } from './Footer'
+import List, { type ListProps } from './List'
 
-const App = (props: React.ComponentProps<typeof List> & React.ComponentProps<typeof Footer>) => {
+type AppProps = ListProps & FooterProps
+
+const App = (props: AppProps) => {
   return (
     <>
       <List {...props} />

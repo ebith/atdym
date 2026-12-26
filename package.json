@@ -3,9 +3,10 @@
   "version": "1.2.0",
   "license": "MIT",
   "author": "ebith <ebith.h@gmail.com>",
+  "packageManager": "pnpm@12.31.0",
   "main": "src/server.tsx",
   "scripts": {
-    "build": "esbuild --bundle src/client.tsx --outfile=public/client.js --minify --target=ios15 && postcss ./src/input.css -o ./public/style.css",
+    "build": "esbuild --bundle src/client.tsx --outfile=public/client.js --minify --target=safari16.4,chrome111,firefox128 && tailwindcss -i ./src/input.css -o ./public/style.css --minify",
     "deploy": "pnpm build && NO_D1_WARNING=true wrangler deploy",
     "dev": "wrangler dev",
     "bookmarklet": "esbuild --bundle bookmarklet.js --banner:js=javascript: --charset=utf8 --format=iife --minify"
@@ -14,22 +15,16 @@
     "@hono/zod-validator": "^0.7.6",
     "hono": "^4.13.27",
     "html-entities": "^2.6.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "uuid": "^14.0.3",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
-    "@types/react": "^18.3.33",
-    "@types/react-dom": "^18.3.7",
-    "autoprefixer": "^10.7.1",
-    "cssnano": "^10.1.1",
-    "daisyui": "^2.52.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
     "esbuild": "^0.28.2",
-    "postcss-cli": "^10.1.0",
-    "postcss-nested": "^6.2.0",
-    "tailwindcss": "^3.4.19",
-    "wrangler": "^4.175.0"
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^4.177.0"
   }
 }
