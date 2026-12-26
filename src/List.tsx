@@ -33,7 +33,7 @@ const List = (props: ListProps) => {
     <ul className="menu w-full">
       {list.map((v) => {
         return (
-          <li key={v.id} className="border-b border-gray-200">
+          <li key={v.id} className="border-b">
             <a
               href={v.url}
               onClick={async () => {
