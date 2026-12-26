@@ -1,8 +1,7 @@
 name = "atdym"
 main = "src/server.tsx"
 
-compatibility_date = "2022-10-14"
-compatibility_flags = ["streams_enable_constructors"]
+compatibility_date = "2026-12-17"
 
 [[ d1_databases ]]
 binding = "DB"
