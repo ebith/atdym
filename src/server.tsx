@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+import { Hono, type MiddlewareHandler } from 'hono'
 import { cors } from 'hono/cors'
 import { z } from 'zod'
 import { zValidator } from '@hono/zod-validator'
@@ -13,12 +13,27 @@ import Welcome from './Welcome'
 interface Env {
   // @ts-expect-error
   DB: D1Database
+  // @ts-expect-error
+  RATE_LIMITER: RateLimit
 }
 
 const app = new Hono<{ Bindings: Env }>()
 const corsForApi = cors({ origin: '*' })
 app.use('/add', corsForApi)
 app.use('/remove', corsForApi)
+
+const rateLimit = (endpoint: string): MiddlewareHandler<{ Bindings: Env }> => {
+  return async (c, next) => {
+    const ip = c.req.header('cf-connecting-ip') ?? 'unknown'
+    const { success } = await c.env.RATE_LIMITER.limit({ key: `${endpoint}:${ip}` })
+    if (!success) {
+      return c.text('Too Many Requests', 429, { 'Retry-After': '60' })
+    }
+    await next()
+  }
+}
+app.use('/add', rateLimit('add'))
+app.use('/remove', rateLimit('remove'))
 
 app.get('/', async (c) => {
   const content = ReactDOMServer.renderToString(<Welcome id={uuidv4()} />)
