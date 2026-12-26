@@ -2,7 +2,6 @@ import { Hono, type MiddlewareHandler } from 'hono'
 import { cors } from 'hono/cors'
 import { z } from 'zod'
 import { zValidator } from '@hono/zod-validator'
-import { decode } from 'html-entities'
 import { renderToString } from 'preact-render-to-string'
 import App from './App'
 import Html from './Html'
@@ -62,7 +61,7 @@ app.post(
   async (c) => {
     const { user, title, url } = await c.req.valid('json')
     await c.env.DB.prepare(`INSERT INTO atdym(user, title, url) VALUES(?, ?, ?);`)
-      .bind(user, title ? decode(title).slice(0, 128) : '', url.slice(0, 512))
+      .bind(user, title ? title.slice(0, 128) : '', url.slice(0, 512))
       .run()
     const count = (await c.env.DB.prepare(`SELECT COUNT(*) AS count FROM atdym WHERE user = ?;`)
       .bind(user)

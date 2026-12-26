@@ -191,9 +191,6 @@ importers:
       hono:
         specifier: ^4.13.27
         version: 4.13.27
-      html-entities:
-        specifier: ^2.6.0
-        version: 2.6.1
       preact:
         specifier: ^11.3.0
         version: 11.3.0(preact-render-to-string@6.8.4)
@@ -881,9 +878,6 @@ packages:
     resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
     engines: {node: '>=16.9.0'}
 
-  html-entities@2.6.1:
-    resolution: {integrity: sha512-mmxyZh6DfbtWaS80qiA4FmM74U9SxM72m/MYy27Dz4B/VL2vQ+vIf732aolGGUAlkFlz+yG5YGueGwObLRI06w==}
-
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
     engines: {node: '>=0.10.0'}
@@ -1564,8 +1558,6 @@ snapshots:
   graceful-fs@4.2.12: {}
 
   hono@4.13.27: {}
-
-  html-entities@2.6.1: {}
 
   is-extglob@2.1.1: {}
 
