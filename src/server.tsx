@@ -15,6 +15,18 @@ interface Env {
 
 const userId = z.uuidv4().transform((value) => value.toLowerCase())
 
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+].join('; ')
+
 const app = new Hono<{ Bindings: Env }>()
 const corsForApi = cors({ origin: '*' })
 app.use('/add', corsForApi)
@@ -35,7 +47,10 @@ app.use('/remove', rateLimit('remove'))
 
 app.get('/', async (c) => {
   const content = renderToString(<Welcome id={crypto.randomUUID()} />)
-  return c.html('<!DOCTYPE html>' + content)
+  return c.html('<!DOCTYPE html>' + content, 200, {
+    'Content-Security-Policy': contentSecurityPolicy,
+    'Referrer-Policy': 'no-referrer',
+  })
 })
 
 app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}}', async (c) => {
@@ -58,7 +73,11 @@ app.get('/:user{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F
     </Html>,
   )
 
-  return c.html('<!DOCTYPE html>' + content)
+  return c.html('<!DOCTYPE html>' + content, 200, {
+    'Content-Security-Policy': contentSecurityPolicy,
+    'Referrer-Policy': 'no-referrer',
+    'Cache-Control': 'no-store',
+  })
 })
 
 app.post(

@@ -1,4 +1,3 @@
-const temportaryStyleFix = { gridAutoFlow: 'column', margin: '0 1rem' }
 export type FooterProps = { user: string; origin: string }
 
 const bookmarkletHref = (origin: string, user: string) =>
@@ -8,12 +7,13 @@ const Footer = (props: FooterProps) => {
   return (
     <>
       <div className="divider my-10"></div>
-      <footer className="footer" style={temportaryStyleFix}>
+      <footer className="footer grid-flow-col mx-4">
         <div>
           <span className="footer-title">使い方</span>
           <a
             className="link link-hover"
             href={bookmarkletHref(props.origin, props.user)}
+            title="ブックマークバーへドラッグして追加"
           >
             Bookmarklet
           </a>

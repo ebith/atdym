@@ -78,6 +78,20 @@ test('rejects rate-limited requests with CORS and does not touch the database', 
   assert.equal(queries.length, 0)
 })
 
+test('sets security headers on HTML responses', async () => {
+  const { env } = makeEnv()
+  const welcome = await app.request('http://example.test/', {}, env)
+  assert.equal(welcome.status, 200)
+  assert.equal(welcome.headers.get('referrer-policy'), 'no-referrer')
+  assert.ok(welcome.headers.get('content-security-policy')?.includes("script-src 'self'"))
+
+  const page = await app.request(`http://example.test/${lowerUser}`, {}, env)
+  assert.equal(page.status, 200)
+  assert.equal(page.headers.get('referrer-policy'), 'no-referrer')
+  assert.equal(page.headers.get('cache-control'), 'no-store')
+  assert.ok(page.headers.get('content-security-policy')?.includes("style-src 'self'"))
+})
+
 test('normalizes uppercase UUIDs for add and remove', async () => {
   const { env, queries } = makeEnv({ count: 1 })
   const addRes = await app.request(
@@ -149,6 +163,7 @@ test('renders footer links and the bookmarklet origin on the server', async () =
   assert.ok(!body.includes('共有向けURL'))
   assert.ok(!body.includes('タイトル付き'))
   assert.ok(!body.includes('mode=share'))
+  assert.ok(!body.includes('style="grid-auto-flow'))
   assert.ok(body.includes('href="javascript:'))
   assert.ok(body.includes('http://atdym.example/add'))
   assert.ok(!body.includes('https://atdym.feelmy.net/add'))
